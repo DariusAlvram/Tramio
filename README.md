@@ -80,7 +80,3 @@ tramio/
 - No hay servidor ni seguridad real; los datos viven en `localStorage` de este dispositivo.
 - El panel administrativo solo ve lo guardado en este dispositivo.
 - El texto del aviso de privacidad debe revisarlo asesoría legal antes de un uso real.
-
-## Git
-Sube a `main` la primera versión y trabaja cada cambio en una rama nueva (por ejemplo `ajuste-textos-pago`) con pull request revisado por otra persona. Los cambios de contenido van solo en `data/tramites.json`. Nunca subas documentos reales (`documentos-reales/` está en `.gitignore`).
-# Tramio
