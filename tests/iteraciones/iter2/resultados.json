@@ -1,0 +1,496 @@
+{
+  "iteracion": "2",
+  "resultados": [
+    {
+      "prueba": "Estructura de carpetas coincide con la sección 3",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "prueba": "Sin eval, new Function ni atributos on*",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "innerHTML solo en las funciones montar/crear de ui.js",
+      "ok": true,
+      "detalle": "['.innerHTML =', '.innerHTML =']"
+    },
+    {
+      "prueba": "Arranca en #/entrar sin sesión",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: entrar",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: entrar",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Entrar vacío muestra errores y no avanza",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Foco en primer campo con error",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Catálogo muestra los dos trámites",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Catálogo incluye costo, tiempo y documentos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Saludo con primer nombre",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Barra superior con logotipo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Navegación inferior visible en móvil",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: catálogo",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: catálogo",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Búsqueda sin resultados muestra estado vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Búsqueda sin acentos filtra",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: antes de empezar",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: antes de empezar",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Sin nombre del solicitante no se puede continuar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Checklist con 4 documentos en orden",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Barra de progreso con valores",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: checklist",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Documento muestra ayuda, consejos y ejemplo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Botón Tomar foto con capture=environment",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Botón Elegir archivo sin capture",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: documento",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: documento",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Formato no permitido: mensaje exacto",
+      "ok": true,
+      "detalle": "No pudimos validar este documento"
+    },
+    {
+      "prueba": "Archivo pesado: mensaje exacto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Imagen dañada se rechaza con mensaje claro",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Imagen borrosa se rechaza antes del OCR",
+      "ok": true,
+      "detalle": "INSCRIPCIÓN ESCOLAR\nActa de nacimiento\n\nSolicitante: Luis Dario Alvarez\n\nNo pudimos validar este documento\nRechazado\nLa imagen está borrosa. Mantén firme el celular y enfoca el documento.\nIntentar de "
+    },
+    {
+      "prueba": "Imagen oscura se rechaza antes del OCR",
+      "ok": true,
+      "detalle": "INSCRIPCIÓN ESCOLAR\nActa de nacimiento\n\nSolicitante: Luis Dario Alvarez\n\nNo pudimos validar este documento\nRechazado\nLa imagen está muy oscura. Busca más luz y evita sombras.\nIntentar de nuevo\nHistorial de intentos (5)\nQuitar este documento"
+    },
+    {
+      "prueba": "Acta correcta queda validada",
+      "ok": true,
+      "detalle": "Documento validado | INSCRIPCIÓN ESCOLAR\nActa de nacimiento\n\nSolicitante: Luis Dario Alvarez\n\nDocumento validado\nValidado\n\nListo, tu documento quedó validado.\n\nCURP\nHEGG560427MVZRRL04\nFecha\n2 dic 2026\nSiguiente documento\nVolver a subir\nHistorial de intentos (6)\nQuitar este documento"
+    },
+    {
+      "prueba": "Datos leídos visibles (CURP)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Historial de intentos acumulado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Foco movido al título del resultado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Siguiente documento lleva a CURP",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Documento equivocado: \"No parece ser\"",
+      "ok": true,
+      "detalle": "INSCRIPCIÓN ESCOLAR\nCURP\n\nSolicitante: Luis Dario Alvarez\n\nNo pudimos validar este documento\nRechazado\nNo parece ser “CURP”. Verifica que subiste el documento correcto.\nIntentar de nuevo\nHistorial de intentos (1)\nQuitar este documento"
+    },
+    {
+      "prueba": "Constancia de CURP validada",
+      "ok": true,
+      "detalle": "INSCRIPCIÓN ESCOLAR\nCURP\n\nSolicitante: Luis Dario Alvarez\n\nDocumento validado\nValidado\n\nListo, tu documento quedó validado.\n\nCURP\nHEGG560427MVZRRL04\nSiguiente documento\nVolver a subir\nHistorial de intentos (2)\nQuitar este documento"
+    },
+    {
+      "prueba": "Pago de hace 120 días se rechaza",
+      "ok": true,
+      "detalle": "INSCRIPCIÓN ESCOLAR\nComprobante de pago\n\nSolicitante: Luis Dario Alvarez\n\nNo pudimos validar este documento\nRechazado\nEl documento tiene más de 30 días de antigüedad y no se acepta.\nIntentar de nuevo\nHistorial de intentos (1)\nQuitar este documento"
+    },
+    {
+      "prueba": "Comprobante de pago reciente validado",
+      "ok": true,
+      "detalle": "INSCRIPCIÓN ESCOLAR\nComprobante de pago\n\nSolicitante: Luis Dario Alvarez\n\nDocumento validado\nValidado\n\nListo, tu documento quedó validado.\n\nFecha\n2 dic 2026\nMonto\n$1,500.00\nSiguiente documento\nVolver a subir\nHistorial de intentos (2)\nQuitar este documento"
+    },
+    {
+      "prueba": "Examen inicial validado",
+      "ok": true,
+      "detalle": "INSCRIPCIÓN ESCOLAR\nExamen inicial\n\nSolicitante: Luis Dario Alvarez\n\nDocumento validado\nValidado\n\nListo, tu documento quedó validado.\n\nVer mi expediente\nVolver a subir\nHistorial de intentos (1)\nQuitar este documento"
+    },
+    {
+      "prueba": "Expediente completo con instrucciones finales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: expediente completo",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Identificación validada",
+      "ok": true,
+      "detalle": "TRÁMITE GUBERNAMENTAL (EJEMPLO)\nIdentificación oficial\n\nSolicitante: Luis Dario Alvarez\n\nDocumento validado\nValidado\n\nListo, tu documento quedó validado.\n\nSiguiente documento\nVolver a subir\nHistorial de intentos (1)\nQuitar este documento"
+    },
+    {
+      "prueba": "PDF queda en revisión con su mensaje",
+      "ok": true,
+      "detalle": "Tu documento está en revisión"
+    },
+    {
+      "prueba": "CURP con dígito incorrecto va a revisión, no a rechazo",
+      "ok": true,
+      "detalle": "Tu documento está en revisiónTRÁMITE GUBERNAMENTAL (EJEMPLO)\nCURP\n\nSolicitante: Luis Dario Alvarez\n\nTu documento está en revisión\nEn revisión\n\nUna persona lo revisará; puedes seguir con los demás documentos.\n\nEl dígito verificador de la CURP no coincide; puede ser un error de lectura. Una persona la revisará.\nContinuar\nVolver a"
+    },
+    {
+      "prueba": "Diálogo se cierra con Escape",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Mis expedientes lista 2 y conserva estado tras recargar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: mis expedientes",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: mis expedientes",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Sin desborde horizontal: ajustes",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: ajustes",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Exportar datos: JSON sin miniaturas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Nombre del archivo exportado",
+      "ok": true,
+      "detalle": "tramio-datos-2026-12-02.json"
+    },
+    {
+      "prueba": "Importar archivo inválido muestra error claro",
+      "ok": true,
+      "detalle": "Descargamos tus datos.\nArchivo no válido: Falta el número de versión. ¿Es un archivo de Tramio?"
+    },
+    {
+      "prueba": "Importar combinando no duplica expedientes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Trámite inexistente muestra 404 amable",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Persona en #/admin regresa a #/catalogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "\"Saltar al contenido\" aparece al enfocarse",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "\"Saltar al contenido\" mueve el foco al h1 sin cambiar la ruta",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Cerrar sesión vuelve a #/entrar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Recuerda el último nombre",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "PIN incorrecto muestra error",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Panel con indicadores y aviso permanente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Cola \"Para revisar\" lista documentos en revisión",
+      "ok": true,
+      "detalle": "PERSONAL ADMINISTRATIVO\nPanel\nEn esta versión solo ves las solicitudes guardadas en este dispositivo.\nIndicadores\n2\nExpedientes\nTotal de expedientes guardados en este dispositivo.\n1\nCompletos\nExpedientes con todos sus documentos obligatorios validados.\n2\nDocumentos en revisión\nDocumentos que esperan una decisión de una persona.\n71 %\nValidados automáticamente\nDocumentos validados sin decisión manua"
+    },
+    {
+      "prueba": "Sin desborde horizontal: panel",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: panel",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Filtro por estado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Búsqueda por solicitante",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: detalle de expediente",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: detalle de expediente",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Rechazar exige motivo de 5 o más letras",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Aprobar con comentario deja el documento validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Exportar expediente (JSON)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Bitácora registra revisión manual",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Exportar CSV de bitácora",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: configurador lista",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: configurador lista",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Sin desborde horizontal: editor",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: editor",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Editor valida días y muestra el error junto al campo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Duplicar crea una copia",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Nuevo trámite vacío no se puede guardar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Nuevo trámite guardado aparece en la lista",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Eliminar trámite (con confirmación)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Cambios del configurador sobreviven a recargar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Trámite editado guarda 5 documentos con regla fecha_reciente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Catálogo refleja los trámites editados",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Escritorio: navegación lateral de 240px",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Escritorio: tabla de expedientes visible",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: panel escritorio",
+      "ok": true,
+      "detalle": "[1280, 1280]"
+    },
+    {
+      "prueba": "Sin desborde horizontal: catálogo escritorio",
+      "ok": true,
+      "detalle": "[1280, 1280]"
+    },
+    {
+      "prueba": "Sin Tesseract: el documento pasa a revisión y la app sigue viva",
+      "ok": true,
+      "detalle": "Tu documento está en revisiónINSCRIPCIÓN ESCOLAR\nCURP\n\nSolicitante: Luis Dario Alvarez\n\nTu documento está en revisión\nEn revisión\n\nUna persona lo revisará; puedes seguir con los demás documentos.\n\nNo se pudo cargar el lector (OCR). Revisa tu conexión; una persona revisará el documento.\nContinuar\nVolver a subir\nHistorial de inte"
+    },
+    {
+      "prueba": "Sin Tesseract: \"Continuar\" lleva al siguiente documento pendiente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Solo hubo peticiones externas permitidas (ninguna fuera de las dos dependencias)",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "prueba": "Consola sin errores",
+      "ok": true,
+      "detalle": "[]"
+    }
+  ],
+  "consola": []
+}

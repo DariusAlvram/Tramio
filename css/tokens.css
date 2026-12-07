@@ -1,0 +1,33 @@
+:root {
+  --color-primario: #4338CA;
+  --color-primario-hover: #3730A3;
+  --color-primario-activo: #312E81;
+  --color-noche: #1E1B4B;
+  --color-suave: #E0E7FF;
+  --color-fondo-suave: #EEF0FF;
+  --color-acento: #0F766E;
+  --color-acento-suave: #CCFBF1;
+  --color-destello: #FBBF24;
+  --color-tinta: #14162B;
+  --color-texto-suave: #4B5068;
+  --color-borde: #E3E6F0;
+  --color-borde-campo: #C9CEDF;
+  --color-fondo: #F6F7FB;
+  --color-blanco: #FFFFFF;
+  --color-exito: #15803D;      --color-exito-fondo: #DCFCE7;
+  --color-revision: #B45309;   --color-revision-fondo: #FEF3C7;
+  --color-error: #B91C1C;      --color-error-fondo: #FEE2E2;
+  --color-info: #1D4ED8;       --color-info-fondo: #DBEAFE;
+  --color-pendiente: #4B5068;  --color-pendiente-fondo: #ECEFF5;
+  --anillo-foco: #A5B4FC;
+
+  --fuente-titulo: 'Space Grotesk', system-ui, sans-serif;
+  --fuente-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fuente-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  --espacio-1: 4px;  --espacio-2: 8px;   --espacio-3: 12px;  --espacio-4: 16px;
+  --espacio-5: 20px; --espacio-6: 24px;  --espacio-8: 32px;  --espacio-12: 48px;
+  --radio-s: 8px; --radio-m: 12px; --radio-l: 16px; --radio-pildora: 999px;
+  --alto-control: 48px; --alto-barra: 56px; --alto-nav: 64px;
+  --ancho-contenido: 520px; --ancho-amplio: 1080px;
+}

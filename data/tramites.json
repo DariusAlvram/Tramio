@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "organizacion": "Tramio Demo",
+  "pin_admin": "1234",
+  "umbral_confianza_ocr": 60,
+  "max_mb": 10,
+  "calidad_imagen": { "lado_minimo_px": 500, "brillo_min": 80, "brillo_max": 250, "nitidez_min": 40 },
+  "tramites": [
+    {
+      "id": "inscripcion-escolar",
+      "nombre": "Inscripción escolar",
+      "descripcion": "Documentos para inscribir a un estudiante al nuevo ciclo.",
+      "costo": "Por definir por la escuela",
+      "tiempo_estimado": "Unos 10 minutos",
+      "presencial": false,
+      "instrucciones_finales": "Tu expediente está completo. La escuela te confirmará la inscripción.",
+      "campos_solicitante": [
+        { "id": "grupo", "etiqueta": "Grado al que se inscribe", "tipo": "opciones", "obligatorio": false,
+          "ayuda": "Elige el grado, si ya lo sabes.", "opciones": ["1.º", "2.º", "3.º", "4.º", "5.º", "6.º"] }
+      ],
+      "documentos": [
+        { "id": "acta", "nombre": "Acta de nacimiento", "obligatorio": true,
+          "ayuda": "Foto del acta completa, sobre una superficie lisa, con buena luz y sin sombras. Deben verse los cuatro bordes.",
+          "consejos": ["Coloca el acta sobre una mesa lisa", "Que se vean los cuatro bordes", "Evita sombras y reflejos", "Que no haya dedos tapando texto"],
+          "formatos": ["JPG", "PNG", "PDF"],
+          "palabras_clave": ["acta de nacimiento", "registro civil"],
+          "reglas": [ { "tipo": "campo", "campo": "curp", "nivel": "revision" }, { "tipo": "curp_valida" }, { "tipo": "nombre_coincide" } ] },
+        { "id": "curp", "nombre": "CURP", "obligatorio": true,
+          "ayuda": "Foto o captura de la constancia de CURP completa. Debe poder leerse la clave de 18 caracteres.",
+          "consejos": ["Usa la constancia completa", "Que la clave se lea sin esfuerzo"],
+          "formatos": ["JPG", "PNG", "PDF"],
+          "palabras_clave": ["clave unica de registro de poblacion", "curp"],
+          "reglas": [ { "tipo": "campo", "campo": "curp" }, { "tipo": "curp_valida" }, { "tipo": "nombre_coincide" } ] },
+        { "id": "pago", "nombre": "Comprobante de pago", "obligatorio": true,
+          "ayuda": "Foto del comprobante con la fecha y el monto visibles. Debe ser de los últimos 30 días.",
+          "consejos": ["Que se vea la fecha", "Que se vea el monto", "Documento completo y recto"],
+          "formatos": ["JPG", "PNG", "PDF"],
+          "palabras_clave": ["pago", "comprobante", "referencia", "recibo"],
+          "reglas": [ { "tipo": "campo", "campo": "monto", "nivel": "revision" }, { "tipo": "fecha_reciente", "dias": 30 } ] },
+        { "id": "examen", "nombre": "Examen inicial", "obligatorio": true,
+          "ayuda": "Foto de la hoja del examen donde aparezca el nombre del estudiante.",
+          "consejos": ["Que se lea el nombre del estudiante", "Hoja completa y recta"],
+          "formatos": ["JPG", "PNG", "PDF"],
+          "palabras_clave": ["examen", "evaluacion", "diagnostico"],
+          "reglas": [ { "tipo": "nombre_coincide" } ] }
+      ]
+    },
+    {
+      "id": "tramite-gobierno",
+      "nombre": "Trámite gubernamental (ejemplo)",
+      "descripcion": "Trámite de ejemplo para mostrar que el mismo motor sirve para otra organización.",
+      "costo": "Por definir por la dependencia",
+      "tiempo_estimado": "Unos 8 minutos",
+      "presencial": true,
+      "instrucciones_finales": "Expediente completo. Acude a la dependencia con tu identificación original.",
+      "campos_solicitante": [],
+      "documentos": [
+        { "id": "identificacion", "nombre": "Identificación oficial", "obligatorio": true,
+          "ayuda": "Foto del frente de tu identificación, completa y sin reflejos.",
+          "consejos": ["Sin reflejos del flash", "Que se lea el nombre"],
+          "formatos": ["JPG", "PNG", "PDF"],
+          "palabras_clave": ["instituto nacional electoral", "credencial", "identificacion", "pasaporte"],
+          "reglas": [ { "tipo": "nombre_coincide" } ] },
+        { "id": "domicilio", "nombre": "Comprobante de domicilio", "obligatorio": true,
+          "ayuda": "Recibo de luz, agua o teléfono de los últimos 90 días, completo y legible.",
+          "consejos": ["Recibo completo", "Que se vea la fecha y el domicilio"],
+          "formatos": ["JPG", "PNG", "PDF"],
+          "palabras_clave": ["domicilio", "recibo", "suministro", "servicio", "cfe", "telefono", "agua"],
+          "reglas": [ { "tipo": "fecha_reciente", "dias": 90 }, { "tipo": "nombre_coincide", "nivel": "revision" } ] },
+        { "id": "curp-gob", "nombre": "CURP", "obligatorio": true,
+          "ayuda": "Foto o captura de la constancia de CURP completa.",
+          "consejos": ["Constancia completa", "Clave legible"],
+          "formatos": ["JPG", "PNG", "PDF"],
+          "palabras_clave": ["clave unica de registro de poblacion", "curp"],
+          "reglas": [ { "tipo": "campo", "campo": "curp" }, { "tipo": "curp_valida" }, { "tipo": "nombre_coincide" } ] }
+      ]
+    }
+  ]
+}

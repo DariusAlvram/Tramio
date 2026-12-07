@@ -1,0 +1,21 @@
+{
+  "funciones": [
+    { "funcion": "validarCurp", "descripcion": "CURP de referencia con formato y dígito válidos", "entrada": "HEGG560427MVZRRL04", "esperado": { "formatoValido": true, "digitoValido": true } },
+    { "funcion": "validarCurp", "descripcion": "mismo formato, dígito incorrecto", "entrada": "HEGG560427MVZRRL05", "esperado": { "formatoValido": true, "digitoValido": false } },
+    { "funcion": "validarCurp", "descripcion": "texto sin forma de CURP", "entrada": "ABC123", "esperado": { "formatoValido": false, "digitoValido": false } },
+    { "funcion": "buscarCurp", "descripcion": "CURP con espacios dentro del texto del OCR", "entrada": "CURP: HEGG 560427 MVZRRL04 fecha", "esperado": "HEGG560427MVZRRL04" },
+    { "funcion": "buscarCurp", "descripcion": "el OCR leyó la O en lugar del 0 de la homoclave", "entrada": "CURP: HEGG560427MVZRRLO4", "esperado": "HEGG560427MVZRRL04" },
+    { "funcion": "buscarCurp", "descripcion": "el OCR agregó un carácter de más (RRLO04)", "entrada": "CURP: HEGG560427MVZRRLO04", "esperado": "HEGG560427MVZRRL04" },
+    { "funcion": "buscarCurp", "descripcion": "texto sin clave", "entrada": "sin clave aquí", "esperado": null },
+    { "funcion": "extraerFechas", "descripcion": "fecha numérica", "entrada": "Fecha: 05/03/2026", "esperado": ["2026-03-05"] },
+    { "funcion": "extraerFechas", "descripcion": "fecha con mes en letra", "entrada": "12 de marzo de 2026", "esperado": ["2026-03-12"] },
+    { "funcion": "extraerFechas", "descripcion": "fecha imposible (31/02)", "entrada": "31/02/2026", "esperado": [] },
+    { "funcion": "fechaMasReciente", "descripcion": "elige la más reciente", "entrada": "01/01/2026 y 15/02/2026", "esperado": "2026-02-15" },
+    { "funcion": "extraerMonto", "descripcion": "toma el mayor monto", "entrada": "Total $1,500.00 y $200", "esperado": 1500 },
+    { "funcion": "extraerMonto", "descripcion": "sin monto", "entrada": "sin dinero", "esperado": null },
+    { "funcion": "nombreCoincide", "descripcion": "nombre completo con acentos distintos", "texto": "LUIS DARIO ALVAREZ", "nombre": "Luis Darío Álvarez", "esperado": 1 },
+    { "funcion": "nombreCoincide", "descripcion": "solo una de tres palabras", "texto": "LUIS", "nombre": "Luis Darío Álvarez", "esperado": 0.3333 },
+    { "funcion": "nombreCoincide", "descripcion": "se ignoran las partículas", "texto": "MARIA LUZ", "nombre": "María de la Luz", "esperado": 1 },
+    { "funcion": "normalizar", "descripcion": "mayúsculas y sin acentos", "entrada": "María Ñandú", "esperado": "MARIA NANDU" }
+  ]
+}

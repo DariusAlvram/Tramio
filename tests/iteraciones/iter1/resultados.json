@@ -1,0 +1,226 @@
+{
+  "iteracion": "1",
+  "resultados": [
+    {
+      "prueba": "Estructura de carpetas coincide con la sección 3",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "prueba": "Sin eval, new Function ni atributos on*",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "innerHTML solo en las funciones montar/crear de ui.js",
+      "ok": true,
+      "detalle": "['.innerHTML =', '.innerHTML =']"
+    },
+    {
+      "prueba": "Arranca en #/entrar sin sesión",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: entrar",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: entrar",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Entrar vacío muestra errores y no avanza",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Foco en primer campo con error",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Catálogo muestra los dos trámites",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Catálogo incluye costo, tiempo y documentos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Saludo con primer nombre",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Barra superior con logotipo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Navegación inferior visible en móvil",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: catálogo",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: catálogo",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Búsqueda sin resultados muestra estado vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Búsqueda sin acentos filtra",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: antes de empezar",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: antes de empezar",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Sin nombre del solicitante no se puede continuar",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Checklist con 4 documentos en orden",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Barra de progreso con valores",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: checklist",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Documento muestra ayuda, consejos y ejemplo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Botón Tomar foto con capture=environment",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Botón Elegir archivo sin capture",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Sin desborde horizontal: documento",
+      "ok": true,
+      "detalle": "[390, 390]"
+    },
+    {
+      "prueba": "Un solo h1: documento",
+      "ok": true,
+      "detalle": "1"
+    },
+    {
+      "prueba": "Formato no permitido: mensaje exacto",
+      "ok": true,
+      "detalle": "No pudimos validar este documento"
+    },
+    {
+      "prueba": "Archivo pesado: mensaje exacto",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Imagen dañada se rechaza con mensaje claro",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Imagen borrosa se rechaza antes del OCR",
+      "ok": true,
+      "detalle": "INSCRIPCIÓN ESCOLAR\nActa de nacimiento\n\nSolicitante: Luis Dario Alvarez\n\nNo pudimos validar este documento\nRechazado\nLa imagen tiene demasiado brillo o reflejos. Evita el flash directo.\nLa imagen está"
+    },
+    {
+      "prueba": "Imagen oscura se rechaza antes del OCR",
+      "ok": false,
+      "detalle": "INSCRIPCIÓN ESCOLAR\nActa de nacimiento\n\nSolicitante: Luis Dario Alvarez\n\nDocumento validado\nValidado\n\nListo, tu documento quedó validado.\n\nCURP\nHEGG560427MVZRRLO4\nFecha\n2 dic 2026\nSiguiente documento\nVolver a subir\nHistorial de intentos (5)\nQuitar este documento"
+    },
+    {
+      "prueba": "Acta correcta queda validada",
+      "ok": false,
+      "detalle": "No pudimos validar este documento | INSCRIPCIÓN ESCOLAR\nActa de nacimiento\n\nSolicitante: Luis Dario Alvarez\n\nNo pudimos validar este documento\nRechazado\nLa imagen tiene demasiado brillo o reflejos. Evita el flash directo.\nIntentar de nuevo\nHistorial de intentos (6)\nQuitar este documento"
+    },
+    {
+      "prueba": "Datos leídos visibles (CURP)",
+      "ok": false,
+      "detalle": ""
+    },
+    {
+      "prueba": "Historial de intentos acumulado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "prueba": "Foco movido al título del resultado",
+      "ok": false,
+      "detalle": ""
+    },
+    {
+      "prueba": "EXCEPCIÓN en flujo_persona",
+      "ok": false,
+      "detalle": "TimeoutError('Page.click: Timeout 30000ms exceeded.\\nCall log:\\n  - waiting for locator(\"a:has-text(\\\\\"Siguiente documento\\\\\")\")\\n')"
+    },
+    {
+      "prueba": "EXCEPCIÓN en flujo_admin",
+      "ok": false,
+      "detalle": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    {
+      "prueba": "EXCEPCIÓN en flujo_escritorio",
+      "ok": false,
+      "detalle": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    {
+      "prueba": "Sin Tesseract: el documento pasa a revisión y la app sigue viva",
+      "ok": false,
+      "detalle": "No pudimos validar este documentoINSCRIPCIÓN ESCOLAR\nCURP\n\nSolicitante: Luis Dario Alvarez\n\nNo pudimos validar este documento\nRechazado\nLa imagen tiene demasiado brillo o reflejos. Evita el flash directo.\nIntentar de nuevo\nHistorial de intentos (1)\nQuitar este documento"
+    },
+    {
+      "prueba": "EXCEPCIÓN en flujo_sin_ocr",
+      "ok": false,
+      "detalle": "TimeoutError('Page.click: Timeout 30000ms exceeded.\\nCall log:\\n  - waiting for locator(\"a:has-text(\\\\\"Continuar\\\\\")\")\\n')"
+    },
+    {
+      "prueba": "Solo hubo peticiones externas permitidas (ninguna fuera de las dos dependencias)",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "prueba": "Consola sin errores",
+      "ok": true,
+      "detalle": "[]"
+    }
+  ],
+  "consola": []
+}

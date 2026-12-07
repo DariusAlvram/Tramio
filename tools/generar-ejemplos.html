@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generador de documentos de prueba · Tramio</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --primario:#4338CA; --noche:#1E1B4B; --tinta:#14162B; --borde:#C9CEDF; --fondo:#F6F7FB; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background:var(--fondo); color:var(--tinta); line-height:1.45; }
+    header { background:var(--noche); color:#fff; padding:14px 16px; display:flex; align-items:center; gap:12px; }
+    header img { width:32px; height:32px; }
+    header strong { font-size:18px; }
+    main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; display:flex; flex-direction:column; gap:20px; }
+    h1 { font-size: 24px; margin:0; } h2 { font-size:18px; margin:0 0 8px; }
+    .caja { background:#fff; border:1px solid #E3E6F0; border-radius:16px; padding:16px; }
+    .aviso { background:#FFFBEB; border:1px solid #FBBF24; border-left-width:5px; border-radius:12px; padding:10px 14px; font-size:14px; }
+    label { display:block; font-weight:600; font-size:15px; margin-bottom:4px; }
+    input { width:100%; min-height:48px; padding:10px 14px; border:1.5px solid var(--borde); border-radius:12px; font-size:16px; }
+    input:focus-visible, button:focus-visible { outline:3px solid #A5B4FC; outline-offset:2px; }
+    .campos { display:grid; gap:12px; grid-template-columns: 1fr; }
+    @media (min-width:640px) { .campos { grid-template-columns: 1fr 1fr; } .ancho { grid-column: 1 / -1; } }
+    .botones { display:grid; gap:10px; grid-template-columns: 1fr 1fr; }
+    button { min-height:48px; padding:10px 14px; border-radius:12px; border:1.5px solid var(--primario); background:#fff; color:var(--primario); font-weight:600; font-size:15px; cursor:pointer; }
+    button:hover { background:#EEF0FF; }
+    button.primario { background:var(--primario); color:#fff; } button.primario:hover { background:#3730A3; }
+    canvas { width:100%; height:auto; border:1px solid var(--borde); border-radius:12px; background:#fff; display:block; }
+    .fila { display:flex; gap:10px; align-items:end; }
+    .fila > div { flex:1; }
+    .fila button { flex:none; }
+    p { margin:0; } .nota { font-size:14px; color:#4B5068; }
+  </style>
+</head>
+<body>
+  <header><img src="../assets/logo-mark.svg" alt=""><strong>Documentos de prueba · Tramio</strong></header>
+  <main>
+    <div>
+      <h1>Generador de documentos de prueba</h1>
+      <p class="nota">Dibuja documentos falsos para probar Tramio sin usar datos reales. Descárgalos como PNG y súbelos en la app.</p>
+    </div>
+    <div class="aviso">Todos los documentos llevan el encabezado “DOCUMENTO DE PRUEBA – SIN VALOR OFICIAL”.</div>
+
+    <section class="caja" aria-labelledby="t-datos">
+      <h2 id="t-datos">Datos del documento</h2>
+      <div class="campos">
+        <div class="ancho"><label for="nombre">Nombre completo</label><input id="nombre" value="Luis Dario Alvarez" autocomplete="off"></div>
+        <div class="ancho fila">
+          <div><label for="curp">CURP</label><input id="curp" value="HEGG560427MVZRRL04" autocomplete="off" maxlength="18"></div>
+          <button type="button" id="gen-curp">Generar CURP válida</button>
+        </div>
+        <div><label for="fecha">Fecha</label><input id="fecha" type="date"></div>
+        <div><label for="monto">Monto (MXN)</label><input id="monto" type="number" value="1500" min="0" step="0.01"></div>
+      </div>
+    </section>
+
+    <section class="caja" aria-labelledby="t-docs">
+      <h2 id="t-docs">Elige qué dibujar</h2>
+      <div class="botones">
+        <button type="button" data-doc="acta">Acta de nacimiento</button>
+        <button type="button" data-doc="curp">Constancia de CURP</button>
+        <button type="button" data-doc="pago">Comprobante de pago</button>
+        <button type="button" data-doc="pagovencido">Pago vencido</button>
+        <button type="button" data-doc="examen">Examen inicial</button>
+        <button type="button" data-doc="identificacion">Identificación</button>
+        <button type="button" data-doc="domicilio">Comprobante de domicilio</button>
+        <button type="button" data-doc="curperror">CURP con error</button>
+        <button type="button" data-eff="borrosa">Imagen borrosa</button>
+        <button type="button" data-eff="oscura">Imagen oscura</button>
+      </div>
+      <p class="nota" style="margin-top:10px">“Borrosa” y “oscura” se aplican al último documento que dibujaste.</p>
+    </section>
+
+    <section class="caja" aria-labelledby="t-prev">
+      <h2 id="t-prev">Vista previa</h2>
+      <canvas id="lienzo" width="1200" height="800" role="img" aria-label="Vista previa del documento de prueba"></canvas>
+      <div style="margin-top:12px"><button type="button" class="primario" id="descargar" style="width:100%">Descargar PNG</button></div>
+      <p class="nota" id="nombre-archivo" style="margin-top:8px"></p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { digitoVerificadorCurp, normalizar } from '../js/validation/rules.js';
+
+    const $ = (s) => document.querySelector(s);
+    const lienzo = $('#lienzo'), ctx = lienzo.getContext('2d');
+    const hoy = new Date();
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    $('#fecha').value = iso(hoy);
+
+    const dmy = (valorISO) => { const [a, m, d] = valorISO.split('-'); return `${d}/${m}/${a}`; };
+    const hace = (dias) => { const d = new Date(); d.setDate(d.getDate() - dias); return iso(d); };
+    const dinero = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    // Dígito verificador de una CURP de 17 caracteres (algoritmo de rules.js)
+    $('#gen-curp').addEventListener('click', () => {
+      const base = normalizar($('#curp').value).replace(/[^A-Z0-9]/g, '').padEnd(17, 'X').slice(0, 17);
+      const d = digitoVerificadorCurp(base);
+      $('#curp').value = d < 0 ? 'HEGG560427MVZRRL04' : base + d;
+    });
+
+    function cambiarUltimo(curp) { return curp.slice(0, 17) + String((Number(curp[17]) + 1) % 10); }
+
+    // Contenido de cada documento: título y líneas
+    function contenido(tipo) {
+      const nombre = $('#nombre').value.trim().toUpperCase();
+      const curp = $('#curp').value.trim().toUpperCase();
+      const fecha = dmy($('#fecha').value || iso(hoy));
+      const monto = dinero($('#monto').value);
+      const txt = {
+        acta: ['ACTA DE NACIMIENTO', ['REGISTRO CIVIL', `NOMBRE: ${nombre}`, `CURP: ${curp}`, `FECHA DE REGISTRO: ${fecha}`]],
+        curp: ['CLAVE ÚNICA DE REGISTRO DE POBLACIÓN', [`CURP: ${curp}`, `NOMBRE: ${nombre}`]],
+        curperror: ['CLAVE ÚNICA DE REGISTRO DE POBLACIÓN', [`CURP: ${cambiarUltimo(curp)}`, `NOMBRE: ${nombre}`]],
+        pago: ['COMPROBANTE DE PAGO', ['REFERENCIA: 000123456', `PAGADOR: ${nombre}`, `FECHA: ${fecha}`, `MONTO: ${monto}`]],
+        pagovencido: ['COMPROBANTE DE PAGO', ['REFERENCIA: 000123456', `PAGADOR: ${nombre}`, `FECHA: ${dmy(hace(120))}`, `MONTO: ${monto}`]],
+        examen: ['EXAMEN DIAGNÓSTICO', ['NOMBRE DEL ALUMNO:', nombre, 'GRADO: 3.º']],
+        identificacion: ['INSTITUTO NACIONAL ELECTORAL', ['CREDENCIAL PARA VOTAR', `NOMBRE: ${nombre}`]],
+        domicilio: ['RECIBO DE SUMINISTRO', ['CFE', `NOMBRE: ${nombre}`, 'DOMICILIO: CALLE FICTICIA 123, COL. CENTRO', `FECHA: ${fecha}`]],
+      }[tipo];
+      return { titulo: txt[0], lineas: txt[1] };
+    }
+
+    function dibujarBase(tipo, destino) {
+      const g = destino.getContext('2d');
+      g.filter = 'none';
+      g.fillStyle = '#fff'; g.fillRect(0, 0, 1200, 800);
+      g.strokeStyle = '#888'; g.lineWidth = 6; g.strokeRect(30, 30, 1140, 740);
+      g.fillStyle = '#000'; g.textBaseline = 'top';
+      g.font = 'bold 30px Arial, sans-serif';
+      g.fillText('DOCUMENTO DE PRUEBA – SIN VALOR OFICIAL', 70, 60);
+      g.fillStyle = '#555'; g.fillRect(70, 110, 1060, 3);
+      const { titulo, lineas } = contenido(tipo);
+      g.fillStyle = '#000';
+      g.font = 'bold 44px Arial, sans-serif';
+      g.fillText(titulo, 70, 150);
+      g.font = '34px Arial, sans-serif';
+      lineas.forEach((l, i) => g.fillText(l, 70, 260 + i * 80));
+    }
+
+    let ultimo = 'acta', efecto = null, nombreArchivo = 'ejemplo-acta.png';
+    const NOMBRES = { acta: 'acta', curp: 'curp', curperror: 'curp-con-error', pago: 'pago', pagovencido: 'pago-vencido', examen: 'examen', identificacion: 'identificacion', domicilio: 'domicilio' };
+
+    function dibujar() {
+      const base = document.createElement('canvas'); base.width = 1200; base.height = 800;
+      dibujarBase(ultimo, base);
+      ctx.filter = 'none';
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1200, 800);
+      if (efecto === 'borrosa') ctx.filter = 'blur(6px)';
+      ctx.drawImage(base, 0, 0);
+      ctx.filter = 'none';
+      if (efecto === 'oscura') { ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(0, 0, 1200, 800); }
+      nombreArchivo = `ejemplo-${NOMBRES[ultimo]}${efecto ? '-' + efecto : ''}.png`;
+      $('#nombre-archivo').textContent = `Archivo: ${nombreArchivo}`;
+    }
+
+    document.querySelectorAll('[data-doc]').forEach((b) => b.addEventListener('click', () => { ultimo = b.dataset.doc; efecto = null; dibujar(); }));
+    document.querySelectorAll('[data-eff]').forEach((b) => b.addEventListener('click', () => { efecto = b.dataset.eff; dibujar(); }));
+    ['nombre', 'curp', 'fecha', 'monto'].forEach((id) => $('#' + id).addEventListener('input', dibujar));
+
+    $('#descargar').addEventListener('click', () => {
+      lienzo.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = nombreArchivo; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, 'image/png');
+    });
+
+    dibujar();
+  </script>
+</body>
+</html>
